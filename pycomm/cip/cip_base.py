@@ -127,6 +127,7 @@ PACK_DATA_FUNCTION = {
     'SINT': pack_sint,    # Signed 8-bit integer
     'INT': pack_int,     # Signed 16-bit integer
     'UINT': pack_uint,    # Unsigned 16-bit integer
+    'USINT': pack_usint,  # Unsigned Byte Integer
     'DINT': pack_dint,    # Signed 32-bit integer
     'REAL': pack_real,    # 32-bit floating point
     'LINT': pack_lint,
@@ -142,6 +143,7 @@ UNPACK_DATA_FUNCTION = {
     'SINT': unpack_sint,    # Signed 8-bit integer
     'INT': unpack_int,     # Signed 16-bit integer
     'UINT': unpack_uint,    # Unsigned 16-bit integer
+    'USINT': unpack_usint,  # Unsigned Byte Integer
     'DINT': unpack_dint,    # Signed 32-bit integer
     'REAL': unpack_real,    # 32-bit floating point,
     'LINT': unpack_lint,
