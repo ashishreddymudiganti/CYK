@@ -407,11 +407,14 @@ class Driver(Base):
             return self._parse_multiple_request_read(tag)
         else:
             # Get the data type
-            data_type = unpack_uint(self._reply[50:52])
-            try:
-                return UNPACK_DATA_FUNCTION[I_DATA_TYPE[data_type]](self._reply[52:]), I_DATA_TYPE[data_type]
-            except Exception as e:
-                raise DataError(e)
+            if self._check_reply():
+                data_type = unpack_uint(self._reply[50:52])
+                try:
+                    return UNPACK_DATA_FUNCTION[I_DATA_TYPE[data_type]](self._reply[52:]), I_DATA_TYPE[data_type]
+                except Exception as e:
+                    raise DataError(e)
+            else:
+                return (False, "Please check Encapsulation and Message Router Error")
 
     def read_array(self, tag, counts, raw=False):
         """ read array of atomic data type from a connected plc
